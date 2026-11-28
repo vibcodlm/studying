@@ -11,9 +11,6 @@ const search = document.getElementById('search');
 const category = document.getElementById('category');
 const deleteCart = document.getElementById('delete')
 
-
-
-
 search.addEventListener('input', () => {
     applyFilters();
 });
