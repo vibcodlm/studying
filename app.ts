@@ -19,6 +19,7 @@ console.log(cart)
 const search = document.getElementById('search') as HTMLInputElement;
 const category = document.getElementById('category') as HTMLSelectElement;
 const deleteCart = document.getElementById('delete') as HTMLButtonElement;
+const sort = document.getElementById('sort') as HTMLSelectElement;
 
 search.addEventListener('input', () => {
     applyFilters();
@@ -32,6 +33,9 @@ deleteCart.addEventListener('click', () =>{
         saveCart();
         renderCart();
 });
+sort.addEventListener('click', () => {
+    applyFilters();
+});
 
 async function loadProduct() {
     try {
@@ -44,13 +48,13 @@ async function loadProduct() {
         renderProduct(product);
     } catch(error) {
         console.log("Error!", error);
-        const container = document.getElementById("prod");
+        const container = document.getElementById("prod") as HTMLElement;
         container.innerHTML = `<h2>Ошибка загрузки данных</h2>`;
     }
 }
 
 function renderProduct(product: Product[]) {
-    const container = document.getElementById("prod")
+    const container = document.getElementById("prod") as HTMLElement;
     if(product.length === 0){
             container.innerHTML = `<article>Not found</article>`;
             return;
@@ -78,14 +82,19 @@ function applyFilters() {
 
     result = result.filter(item => item.title.toLowerCase().includes(text));
 
+    result.sort((a, b) => a.price - b.price);
+
     renderProduct(result);   
 }
 
-function addToCart(id: number) {
+function addToCart(id: number): Product | undefined {
     const product = allProducts.find(item => item.id === id);
-    cart.push(product);
-    renderCart();
-    saveCart();
+    if (product) {
+        cart.push(product);
+        renderCart();
+        saveCart();
+    }
+    return product;
 }
 function deleteFromCart(i: number) {
     cart.splice(i, 1);
@@ -94,7 +103,7 @@ function deleteFromCart(i: number) {
 }
 
 function renderCart() {
-    const info = document.getElementById("cart-info");
+    const info = document.getElementById("cart-info") as HTMLElement;
     
     if(cart.length === 0){
             info.innerHTML = `<article>Cart is empty</article>`;
@@ -121,7 +130,7 @@ function saveCart() {
 }
 
 function toggleCart() {
-    const cartSection = document.getElementById('cart');
+    const cartSection = document.getElementById('cart') as HTMLElement;
     cartSection.classList.toggle('hiden');
 }
 
