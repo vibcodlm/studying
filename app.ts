@@ -16,9 +16,9 @@ if(savedCart){
     cart = [];
 }
 console.log(cart)
-const search = document.getElementById('search');
-const category = document.getElementById('category');
-const deleteCart = document.getElementById('delete')
+const search = document.getElementById('search') as HTMLInputElement;
+const category = document.getElementById('category') as HTMLSelectElement;
+const deleteCart = document.getElementById('delete') as HTMLButtonElement;
 
 search.addEventListener('input', () => {
     applyFilters();
