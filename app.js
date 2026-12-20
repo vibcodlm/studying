@@ -12,7 +12,7 @@ console.log(cart);
 const search = document.getElementById('search');
 const category = document.getElementById('category');
 const deleteCart = document.getElementById('delete');
-const sort = document.getElementById('sort');
+const sortSelect = document.getElementById('sort');
 search.addEventListener('input', () => {
     applyFilters();
 });
@@ -24,7 +24,7 @@ deleteCart.addEventListener('click', () => {
     saveCart();
     renderCart();
 });
-sort.addEventListener('click', () => {
+sortSelect.addEventListener('change', () => {
     applyFilters();
 });
 async function loadProduct() {
@@ -67,7 +67,13 @@ function applyFilters() {
         result = result.filter(item => item.category === selectedCategory);
     }
     result = result.filter(item => item.title.toLowerCase().includes(text));
-    result.sort((a, b) => a.price - b.price);
+    const sortValue = sortSelect.value;
+    if (sortValue === "asc") {
+        result.sort((a, b) => a.price - b.price);
+    }
+    if (sortValue === "desc") {
+        result.sort((a, b) => b.price - a.price);
+    }
     renderProduct(result);
 }
 function addToCart(id) {

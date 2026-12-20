@@ -19,7 +19,7 @@ console.log(cart)
 const search = document.getElementById('search') as HTMLInputElement;
 const category = document.getElementById('category') as HTMLSelectElement;
 const deleteCart = document.getElementById('delete') as HTMLButtonElement;
-const sort = document.getElementById('sort') as HTMLSelectElement;
+const sortSelect = document.getElementById('sort') as HTMLSelectElement;
 
 search.addEventListener('input', () => {
     applyFilters();
@@ -33,7 +33,7 @@ deleteCart.addEventListener('click', () =>{
         saveCart();
         renderCart();
 });
-sort.addEventListener('click', () => {
+sortSelect.addEventListener('change', () => {
     applyFilters();
 });
 
@@ -82,7 +82,13 @@ function applyFilters() {
 
     result = result.filter(item => item.title.toLowerCase().includes(text));
 
-    result.sort((a, b) => a.price - b.price);
+    const sortValue = sortSelect.value;
+    if(sortValue === "asc") {
+        result.sort((a, b) => a.price - b.price)
+    }
+    if (sortValue === "desc") {
+        result.sort((a, b)=> b.price - a.price)
+    }
 
     renderProduct(result);   
 }
